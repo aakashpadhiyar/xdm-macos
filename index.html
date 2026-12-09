@@ -3,13 +3,17 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Download XDM New 0.0.9, a macOS-focused download manager with segmented downloads, browser monitoring, streaming-media capture, and native file controls.">
+    <meta name="description" content="Download XDM New 0.0.10: a macOS download manager with a Rust download core, resilient resumable segmented downloads, an in-app mpv player, and Chrome, Firefox and Chromium browser integration.">
     <title>XDM New — download management for macOS</title>
     <link rel="canonical" href="https://aakashpadhiyar.github.io/xdm-macos/">
+    <link rel="icon" type="image/png" href="assets/favicon.png">
+    <link rel="apple-touch-icon" href="assets/icon-128.png">
+    <meta name="theme-color" content="#07131e">
+    <meta property="og:type" content="website">
     <meta property="og:title" content="XDM New — download management for macOS">
-    <meta property="og:description" content="Fast segmented downloads, browser monitoring, streaming-media capture, and native macOS controls.">
+    <meta property="og:description" content="Resilient segmented downloads, an in-app player, and one-click browser integration for macOS.">
     <meta property="og:url" content="https://aakashpadhiyar.github.io/xdm-macos/">
-    <meta property="og:image" content="https://aakashpadhiyar.github.io/xdm-macos/assets/xdm-new-logo.png">
+    <meta property="og:image" content="https://aakashpadhiyar.github.io/xdm-macos/assets/screenshot-dark.png">
     <link rel="stylesheet" href="styles.css">
   </head>
   <body>
@@ -20,10 +24,11 @@
       </a>
       <nav aria-label="Main navigation">
         <a href="#features">Features</a>
-        <a href="#browser">Browser integration</a>
-        <a href="#extensions">Extensions</a>
+        <a href="#whats-new">What’s new</a>
+        <a href="#browser">Browsers</a>
+        <a href="#install">Install</a>
+        <a href="#faq">FAQ</a>
         <a href="#miss-minutes">Miss Minutes</a>
-        <a href="#release">Release</a>
         <a href="https://t.me/xtreme_download_manager" target="_blank" rel="noopener noreferrer">Telegram</a>
       </nav>
     </header>
@@ -33,12 +38,12 @@
         <div class="hero-copy">
           <p class="eyebrow">OPEN SOURCE · MACOS</p>
           <h1>Downloads, under your control.</h1>
-          <p class="lead">XDM New is a native macOS download manager with smart segmented downloads, pause/resume, browser handoff, and practical file controls.</p>
+          <p class="lead">XDM New is a native macOS download manager with resilient segmented downloads, true resume, an in-app player, and one-click browser handoff.</p>
           <div class="actions">
-            <a class="button primary" href="https://github.com/aakashpadhiyar/xdm-macos/releases/download/0.0.9/XDM-New-macOS-0.0.9.zip">Download for macOS</a>
-            <a class="button secondary" href="https://github.com/aakashpadhiyar/xdm-macos/releases/tag/0.0.9">View release notes</a>
+            <a class="button primary" href="https://github.com/aakashpadhiyar/xdm-macos/releases/download/0.0.10/XDM-New-macOS-0.0.10.zip">Download for macOS</a>
+            <a class="button secondary" href="https://github.com/aakashpadhiyar/xdm-macos/releases/tag/0.0.10">View release notes</a>
           </div>
-          <p class="fine-print">Version 0.0.9 · macOS 14 or later · ad-hoc signed · not Apple-notarized</p>
+          <p class="fine-print">Version 0.0.10 · macOS 14 or later · Apple silicon · ad-hoc signed, not Apple-notarized</p>
         </div>
         <div class="hero-art" aria-hidden="true">
           <div class="window-dots"><i></i><i></i><i></i></div>
@@ -59,58 +64,155 @@
       <section class="section release-strip" aria-label="Current release">
         <div>
           <p class="eyebrow">CURRENT RELEASE</p>
-          <h2>Version 0.0.9</h2>
-          <p>Includes the latest macOS application and browser monitor 0.3.1 packages. The macOS archive SHA-256 is <code>8ee387ba47d6e8d3ded156115383419c91590debbe436e319a2d3bbe116c8d51</code>.</p>
+          <h2>Version 0.0.10</h2>
+          <p>Includes the macOS app and browser extension 0.4.0 for Chrome and Firefox. The macOS archive SHA-256 is <code>16b2a5f1f8141c07972cfbcf35b226837417dbc6bc59159a75d96a69925423d3</code>.</p>
         </div>
-        <a class="button secondary" href="https://github.com/aakashpadhiyar/xdm-macos/releases/tag/0.0.9">All 0.0.9 downloads</a>
+        <a class="button secondary" href="https://github.com/aakashpadhiyar/xdm-macos/releases/tag/0.0.10">All 0.0.10 downloads</a>
+      </section>
+
+      <section id="whats-new" class="section">
+        <p class="eyebrow">NEW IN 0.0.10</p>
+        <h2>A redesigned app on a Rust core.</h2>
+        <p class="section-lead">This release rebuilds the download engine in Rust, redesigns the interface, and adds an in-app player and a smarter browser extension.</p>
+        <div class="news-grid">
+          <article><h3>New look</h3><p>A redesigned main window with sidebar filters (All, Active, Completed, Failed), live search, per-row actions on hover, and a new app logo, menu-bar icon and download mark. Light and dark appearance are both supported.</p></article>
+          <article><h3>Built-in player</h3><p>Play finished video and audio without leaving XDM New. The embedded mpv player has seek, ±10-second jumps, playback speed, audio and subtitle track menus, volume, full screen, and it remembers where you stopped.</p></article>
+          <article><h3>More reliable downloads</h3><p>Resume is checked against the server’s ETag or Last-Modified, failed segments retry with back-off, connections adapt when a server throttles, and free disk space is checked before a download starts.</p></article>
+          <article><h3>Smarter browser extension</h3><p>Version 0.4.0 adds a right-click “Download with XDM New”, a clearer popup with connection status, and per-browser <b>Install</b> buttons inside the app. Detected videos now appear in the popup straight away.</p></article>
+          <article><h3>Rust download core</h3><p>The download engine and browser services run in a separate Rust process. The interface stays native Swift and AppKit, so it looks and behaves like a Mac app.</p></article>
+          <article><h3>Status at a glance</h3><p>The sidebar and toolbar show live speed, or “Idle”, and whether browser integration is ready. Completion notices fire only for downloads that finish while the app is running.</p></article>
+        </div>
+      </section>
+
+      <section id="screenshots" class="section shots-section">
+        <p class="eyebrow">THE APP</p>
+        <h2>Native, calm, and in light or dark.</h2>
+        <div class="shot-grid">
+          <figure><img src="assets/screenshot-light.png" width="1500" height="962" alt="XDM New main window in light appearance showing one active download, one paused download and two completed downloads" loading="lazy"><figcaption>Light appearance</figcaption></figure>
+          <figure><img src="assets/screenshot-dark.png" width="1500" height="962" alt="XDM New main window in dark appearance showing the same downloads" loading="lazy"><figcaption>Dark appearance</figcaption></figure>
+        </div>
+        <p class="fine-print">Screenshots show sample data.</p>
       </section>
 
       <section id="features" class="section">
         <p class="eyebrow">BUILT FOR THE MAC</p>
         <h2>Faster when a server supports it.<br>Reliable when it does not.</h2>
         <div class="feature-grid">
-          <article><span>01</span><h3>Smart connections</h3><p>Use 1–20 byte-range connections per supported file. XDM New safely falls back to a single connection when a server does not support ranges.</p></article>
-          <article><span>02</span><h3>Downloads that resume</h3><p>Paused segments are kept together in a hidden <code>.XDM</code> cache in the chosen download folder, then merged and cleaned after completion.</p></article>
-          <article><span>03</span><h3>File actions that feel native</h3><p>Preview partial video, reveal in Finder, open with your default app, or choose another installed macOS application.</p></article>
-          <article><span>04</span><h3>Control the queue</h3><p>Choose your appearance, download destination, up to 10 active downloads, and up to 20 connections per download in Settings.</p></article>
+          <article><span>01</span><h3>Smart connections</h3><p>Use 1–20 byte-range connections per supported file, with work split into small chunks so a slow connection never stalls the rest. Servers that ignore ranges fall back to a single connection automatically.</p></article>
+          <article><span>02</span><h3>Downloads that survive</h3><p>Throttling responses (429, 503) reduce the connection count, honour Retry-After, and failed segments retry with exponential back-off. Retries only count as failures when no progress is made.</p></article>
+          <article><span>03</span><h3>Resume that checks itself</h3><p>Partial data lives in a hidden <code>.XDM</code> cache in your download folder. Before reusing it, XDM New confirms the file on the server has not changed, then merges and cleans up when done.</p></article>
+          <article><span>04</span><h3>Built-in player</h3><p>Preview partial video while it downloads or play finished media in the embedded mpv player with GPU rendering, hardware decoding, tracks, speed control and resume position.</p></article>
+          <article><span>05</span><h3>Browser handoff</h3><p>Send direct downloads and detected videos from Chrome, Brave, Edge, Vivaldi, Arc or Firefox. Pick a resolution in the popup, or right-click any link to download it.</p></article>
+          <article><span>06</span><h3>Streaming and video sites</h3><p>Detects HLS and DASH streams and uses the bundled yt-dlp for YouTube and other supported sites. Separate video and audio tracks are merged with FFmpeg when it is installed.</p></article>
+          <article><span>07</span><h3>File actions that feel native</h3><p>Reveal in Finder, open with your default app or any installed app, preview partial video, and get notified when a download completes. A menu-bar item keeps monitoring running in the background.</p></article>
+          <article><span>08</span><h3>Control the queue</h3><p>Run up to 10 downloads at once with up to 20 connections each, choose appearance and download folder, review history, and start the app at login.</p></article>
         </div>
+      </section>
+
+      <section id="how" class="section steps-section">
+        <p class="eyebrow">HOW IT WORKS</p>
+        <h2>Three steps from browser to disk.</h2>
+        <ol class="steps">
+          <li><b>Install the app.</b> Download the archive, move <i>XDM New.app</i> to Applications and open it.</li>
+          <li><b>Connect your browser.</b> Open <i>Browser Monitoring</i> in the app and press <b>Install</b> next to your browser.</li>
+          <li><b>Download.</b> Click a download, pick a video format from the extension popup, or right-click a link. XDM New takes over from there.</li>
+        </ol>
       </section>
 
       <section id="browser" class="section panel-section">
         <div>
           <p class="eyebrow">BROWSER INTEGRATION</p>
           <h2>Bring downloads from the browser to the app.</h2>
-          <p>Install the XDM New browser monitor to send direct browser downloads to the local app. XDM New creates the user-level native browser bridge from Settings; the extension remains off until you enable monitoring.</p>
+          <p>Open <b>Browser Monitoring</b> in XDM New and press <b>Install</b> beside a detected browser. The app registers the native-messaging bridge for that browser and installs the extension. The extension talks to the app over a local connection on your Mac; nothing is sent to a server.</p>
+          <ul class="browser-list">
+            <li><b>Chrome, Brave, Edge, Vivaldi, Arc</b><span>The app adds a signed extension package. After a restart the browser should ask you once to enable it. This path is new in 0.0.10; if your browser does not offer it, use the developer bundle below.</span></li>
+            <li><b>Firefox</b><span>Install from Mozilla Add-ons, or load the bundled add-on with <i>Load Temporary Add-on</i> until a signed build is published.</span></li>
+          </ul>
           <p class="legacy-note"><b>Already using the original XDM Firefox Browser Monitor?</b> It can also connect to XDM New. Quit the old XDM application first: the two apps cannot run browser monitoring together because they share the same local browser connection.</p>
         </div>
         <div class="integration-links">
-          <a href="#extensions"><b>Chrome extension</b><span>Get the developer upload package →</span></a>
-          <a href="#extensions"><b>Firefox extension</b><span>Get the developer upload package →</span></a>
+          <img class="popup-shot" src="assets/screenshot-popup.png" width="760" height="380" alt="XDM New extension popup showing a connected status and one captured video with a Download button" loading="lazy">
+          <a href="#extensions"><b>Chrome extension</b><span>Get the 0.4.0 package →</span></a>
+          <a href="#extensions"><b>Firefox extension</b><span>Get the 0.4.0 package →</span></a>
         </div>
       </section>
 
       <section id="extensions" class="section extensions-section">
         <p class="eyebrow">BROWSER EXTENSIONS</p>
-        <h2>Browser monitor 0.3.1.</h2>
-        <p class="section-lead">Use the matching browser monitor to hand downloads and detected media to the locally running XDM New application.</p>
+        <h2>Browser monitor 0.4.0.</h2>
+        <p class="section-lead">One shared code base for Chrome and Firefox. It hands downloads and detected media to the locally running XDM New app.</p>
+        <ul class="ext-notes">
+          <li>Right-click a link, image or media element and choose <b>Download with XDM New</b>.</li>
+          <li>Toolbar badge shows how many videos were captured, and turns red when the app is not reachable.</li>
+          <li>Popup shows connection status, a monitoring switch and a Download button per captured format.</li>
+          <li>If a browser finishes a fast download before the handoff, its duplicate copy is removed.</li>
+        </ul>
         <div class="extension-grid">
           <article class="extension-card">
-            <p class="browser-mark">CHROME</p>
+            <p class="browser-mark">CHROME &amp; CHROMIUM</p>
             <h3>Chrome developer bundle</h3>
-            <p>Download the 0.3.1 ZIP for developer-mode installation or Chrome Web Store submission.</p>
-            <a class="button primary" href="https://github.com/aakashpadhiyar/xdm-macos/releases/download/0.0.9/XDM-New-Chrome-extension-0.3.1.zip">Download Chrome ZIP</a>
+            <p>Download the 0.4.0 ZIP for developer-mode installation. The app’s Install button is the easier route for Chrome, Brave, Edge, Vivaldi and Arc.</p>
+            <a class="button primary" href="https://github.com/aakashpadhiyar/xdm-macos/releases/download/0.0.10/XDM-New-Chrome-extension-0.4.0.zip">Download Chrome ZIP</a>
           </article>
           <article class="extension-card">
             <p class="browser-mark">FIREFOX</p>
             <h3>Firefox Add-ons</h3>
-            <p>Install from Mozilla Add-ons, or download the matching 0.3.1 XPI bundle from the release.</p>
+            <p>Install from Mozilla Add-ons, which may list an earlier version than this release, or download the 0.4.0 XPI bundle. The XPI is unsigned, so Firefox only accepts it as a temporary add-on.</p>
             <div class="card-actions">
               <a class="button primary" href="https://addons.mozilla.org/en-US/firefox/addon/xdm-new-browser-monitor/">Firefox Add-ons</a>
-              <a class="button secondary" href="https://github.com/aakashpadhiyar/xdm-macos/releases/download/0.0.9/XDM-New-Firefox-extension-0.3.1.xpi">Download XPI</a>
+              <a class="button secondary" href="https://github.com/aakashpadhiyar/xdm-macos/releases/download/0.0.10/XDM-New-Firefox-extension-0.4.0.xpi">Download XPI</a>
             </div>
           </article>
         </div>
-        <p class="fine-print">The browser monitor requires XDM New to be running with browser monitoring enabled. The original XDM extension may also connect, but the original XDM application must be closed.</p>
+        <p class="fine-print">The browser monitor requires XDM New to be running with browser monitoring enabled. The Firefox add-on declares that it collects no data. The original XDM extension may also connect, but the original XDM application must be closed.</p>
+      </section>
+
+      <section id="install" class="section install-section">
+        <p class="eyebrow">INSTALL &amp; VERIFY</p>
+        <h2>Get it running in a minute.</h2>
+        <div class="install-grid">
+          <div>
+            <ol class="steps">
+              <li>Download <a href="https://github.com/aakashpadhiyar/xdm-macos/releases/download/0.0.10/XDM-New-macOS-0.0.10.zip">XDM-New-macOS-0.0.10.zip</a> from the Releases page only.</li>
+              <li>Check the checksum (below), then unzip it.</li>
+              <li>Move <b>XDM New.app</b> to <code>/Applications</code>.</li>
+              <li>The app is ad-hoc signed and not notarized. On first launch, right-click it and choose <b>Open</b>. If macOS still blocks it, go to System Settings → Privacy &amp; Security and choose <b>Open Anyway</b>.</li>
+            </ol>
+            <p class="fine-print">Requires macOS 14 or later on Apple silicon. FFmpeg (for example <code>brew install ffmpeg</code>) is needed only to merge downloads whose video and audio arrive separately.</p>
+          </div>
+          <div class="code-card">
+            <p class="browser-mark">VERIFY THE DOWNLOAD</p>
+            <pre><code>shasum -a 256 XDM-New-macOS-0.0.10.zip</code></pre>
+            <p>The result must be:</p>
+            <pre><code>16b2a5f1f8141c07972cfbcf35b226837417dbc6bc59159a75d96a69925423d3</code></pre>
+            <p class="fine-print">Do not bypass macOS warnings for a package from any other source.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="under-the-hood" class="section hood-section">
+        <p class="eyebrow">UNDER THE HOOD</p>
+        <h2>Rust where speed matters, Swift where it feels like a Mac.</h2>
+        <div class="hood-grid">
+          <article><h3>Rust download core</h3><p>A headless <code>xdm-core</code> process owns downloads, queue, history, browser services and extraction. It writes segments directly into a single partial file and saves its state, so progress survives quitting the app.</p></article>
+          <article><h3>Swift and AppKit interface</h3><p>The window, menu-bar item, notifications and player are native AppKit. The UI talks to the core over a local, token-authenticated connection, and the core stops when the app closes.</p></article>
+          <article><h3>Honest about limits</h3><p>XDM New cannot make a slow link faster: on a single fast server it matches the previous engine. The gains show up on unreliable servers, where adaptive connections and retries keep downloads moving.</p></article>
+        </div>
+      </section>
+
+      <section id="faq" class="section faq-section">
+        <p class="eyebrow">FAQ</p>
+        <h2>Questions, answered.</h2>
+        <div class="faq-list">
+          <details><summary>Why does macOS warn me when I open it?</summary><p>XDM New is ad-hoc signed and not notarized by Apple. Right-click the app and choose Open the first time, or use Open Anyway in System Settings → Privacy &amp; Security. Verify the SHA-256 checksum first.</p></details>
+          <details><summary>Does it run on Intel Macs?</summary><p>The 0.0.10 build is for Apple silicon only. An Intel or universal build is not published yet.</p></details>
+          <details><summary>Where do my files and partial downloads go?</summary><p>Finished files go to the download folder you choose in Settings. Partial data sits in a hidden <code>.XDM</code> folder inside it until the download completes.</p></details>
+          <details><summary>What happens if I quit or lose the connection?</summary><p>Downloads are saved to disk as they run and resume where they stopped. XDM New re-checks that the file on the server is unchanged before it reuses partial data.</p></details>
+          <details><summary>Does it send my data anywhere?</summary><p>Files come straight from their servers to your Mac. The browser extension talks to the app over a local connection. The app’s own update check contacts GitHub for the latest release.</p></details>
+          <details><summary>Can I use the original XDM extension?</summary><p>Yes, but quit the original XDM application first. Both apps use the same local browser connection and cannot monitor together.</p></details>
+          <details><summary>YouTube or another site fails. What now?</summary><p>XDM New uses the bundled yt-dlp, and sites change often. Update to the latest release, and report the page type in an issue if it still fails.</p></details>
+          <details><summary>Is it free?</summary><p>Yes, XDM New is free to download. It is based on the GPL-2.0 Xtreme Download Manager project; see the licence note below and the project repository.</p></details>
+        </div>
       </section>
 
       <section id="miss-minutes" class="section mascot-section">

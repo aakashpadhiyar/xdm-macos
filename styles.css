@@ -36,3 +36,56 @@ h3 { font-size: 19px; letter-spacing: -.02em; margin-bottom: 8px; }
 footer { width: min(1160px, calc(100% - 48px)); margin: auto; padding: 28px 0 40px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; gap: 18px; color: #7691a0; font-size: 12px; }
 @media (max-width: 780px) { .site-header { width: min(100% - 32px, 1160px); } nav { display: none; }.hero { width: min(100% - 32px, 1160px); grid-template-columns: 1fr; gap: 55px; padding: 60px 0 80px; }.hero-art { max-width: 510px; width: 100%; justify-self: center; }.section { width: min(100% - 32px, 1160px); padding: 75px 0; }.release-strip { padding: 26px; display: block; }.release-strip .button { display: inline-block; margin-top: 22px; }.feature-grid { grid-template-columns: 1fr 1fr; }.panel-section { grid-template-columns: 1fr; gap: 35px; }.extension-grid { grid-template-columns: 1fr; }.mascot-demo { grid-template-columns: 1fr; gap: 34px; }.mascot-stage { height: 370px; }.source-section { text-align: left; }.source-section .actions { justify-content: flex-start; } footer { width: min(100% - 32px, 1160px); display: block; } footer span { display: block; margin-bottom: 7px; } }
 @media (max-width: 460px) { .feature-grid { grid-template-columns: 1fr; }.hero-art { padding: 62px 21px 26px; }.download-card { grid-template-columns: 31px 1fr; }.download-card em { display: none; }.mascot-stage { height: 330px; }.mascot-hit-area { width: 157px; height: 170px; }.mascot-dock button { font-size: 9px; padding: 9px 8px; }.mascot-video-card { left: 12px; right: 12px; max-width: calc(100% - 24px); } }
+/* 0.0.10 additions */
+nav { gap: 22px; }
+.news-grid, .hood-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 44px; }
+.news-grid article, .hood-grid article { padding: 24px 22px; border: 1px solid var(--line); border-radius: 10px; background: #091b27; }
+.news-grid p, .hood-grid p { color: var(--muted); font-size: 15px; margin-bottom: 0; }
+.news-grid b { color: var(--aqua); }
+.hood-grid code { color: var(--aqua); }
+.shots-section { padding-top: 40px; }
+.shot-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; margin-top: 40px; }
+.shot-grid figure { margin: 0; }
+.shot-grid img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 18px 60px #0006; }
+.shot-grid figcaption { margin-top: 10px; color: var(--muted); font-size: 13px; text-align: center; }
+.feature-grid { grid-template-columns: repeat(4, 1fr); }
+.steps-section { border-top: 1px solid var(--line); }
+.steps { margin: 30px 0 0; padding: 0; list-style: none; counter-reset: step; display: grid; gap: 14px; }
+.steps li { counter-increment: step; position: relative; padding: 18px 20px 18px 62px; border: 1px solid var(--line); border-radius: 10px; background: #091b27; color: var(--muted); font-size: 15px; }
+.steps li:before { content: counter(step); position: absolute; left: 18px; top: 16px; width: 29px; height: 29px; display: grid; place-items: center; border-radius: 50%; background: var(--aqua); color: #001521; font-weight: 800; font-size: 14px; }
+.steps li b, .steps li a { color: var(--ink); }
+.steps li a { color: var(--aqua); text-decoration: underline; }
+.steps-section .steps { grid-template-columns: repeat(3, 1fr); }
+.steps-section .steps li { padding: 62px 20px 20px; }
+.steps-section .steps li:before { top: 18px; }
+.browser-list { margin: 22px 0 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+.browser-list li { padding: 14px 16px; border: 1px solid var(--line); border-radius: 8px; background: #0b1d2a; }
+.browser-list b, .browser-list span { display: block; }
+.browser-list span { color: var(--muted); font-size: 14px; margin-top: 3px; }
+.popup-shot { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 10px; margin-bottom: 4px; }
+.integration-links a { display: block; }
+.ext-notes { margin: 22px 0 0; padding-left: 20px; color: var(--muted); font-size: 15px; }
+.ext-notes li { margin-bottom: 6px; }
+.ext-notes b { color: var(--ink); }
+.install-section { border-top: 1px solid var(--line); }
+.install-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 40px; align-items: start; }
+.install-grid .steps { margin-top: 12px; }
+.code-card { padding: 24px; border: 1px solid var(--line); border-radius: 12px; background: linear-gradient(145deg, #102b3b, #091b27); }
+.code-card p { color: var(--muted); font-size: 14px; margin: 14px 0 6px; }
+.code-card p.browser-mark { margin: 0 0 12px; }
+pre { margin: 0; padding: 12px 14px; overflow-x: auto; border-radius: 8px; background: #06101a; border: 1px solid #1d3646; }
+pre code { color: var(--aqua); font: 13px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; overflow-wrap: anywhere; white-space: pre-wrap; }
+.hood-section { border-top: 1px solid var(--line); }
+.faq-section { border-top: 1px solid var(--line); max-width: 860px; }
+.faq-list { margin-top: 32px; display: grid; gap: 10px; }
+.faq-list details { border: 1px solid var(--line); border-radius: 10px; background: #091b27; }
+.faq-list summary { cursor: pointer; padding: 16px 20px; font-weight: 650; list-style: none; display: flex; justify-content: space-between; gap: 16px; }
+.faq-list summary::-webkit-details-marker { display: none; }
+.faq-list summary:after { content: "+"; color: var(--aqua); font-size: 20px; line-height: 1; }
+.faq-list details[open] summary:after { content: "–"; }
+.faq-list summary:focus-visible { outline: 2px solid var(--aqua); outline-offset: -2px; border-radius: 10px; }
+.faq-list details p { margin: 0; padding: 0 20px 18px; color: var(--muted); font-size: 15px; }
+.faq-list code { color: var(--aqua); }
+@media (max-width: 960px) { .news-grid, .hood-grid { grid-template-columns: 1fr 1fr; } .feature-grid { grid-template-columns: 1fr 1fr; } .steps-section .steps { grid-template-columns: 1fr; } .steps-section .steps li { padding: 18px 20px 18px 62px; } .steps-section .steps li:before { top: 16px; } .install-grid { grid-template-columns: 1fr; } }
+@media (max-width: 780px) { .shot-grid { grid-template-columns: 1fr; } }
+@media (max-width: 560px) { .news-grid, .hood-grid, .feature-grid { grid-template-columns: 1fr; } }
