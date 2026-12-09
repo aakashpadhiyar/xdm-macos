@@ -4,24 +4,28 @@ XDM New is a macOS-focused download manager inspired by and derived from the his
 
 This single repository hosts the [project website](https://aakashpadhiyar.github.io/xdm-macos/), public release packages, installation guidance, browser-integration documentation, update information, and support resources. Development source and internal history are maintained separately.
 
-> **Current release:** [XDM New 0.0.9 for macOS](https://github.com/aakashpadhiyar/xdm-macos/releases/tag/0.0.9), including browser monitor 0.3.1 packages for Chrome and Firefox.
+> **Current release:** [XDM New 0.0.10 for macOS](https://github.com/aakashpadhiyar/xdm-macos/releases/tag/0.0.10) (Apple silicon, macOS 14 or later), including browser monitor 0.4.0 packages for Chrome and Firefox.
 
 ## Downloads
 
-- [Download XDM New 0.0.9 for macOS](https://github.com/aakashpadhiyar/xdm-macos/releases/download/0.0.9/XDM-New-macOS-0.0.9.zip)
+- [Download XDM New 0.0.10 for macOS](https://github.com/aakashpadhiyar/xdm-macos/releases/download/0.0.10/XDM-New-macOS-0.0.10.zip)
 - [Install the Firefox browser monitor](https://addons.mozilla.org/en-US/firefox/addon/xdm-new-browser-monitor/)
-- [Download the Chrome 0.3.1 developer bundle](https://github.com/aakashpadhiyar/xdm-macos/releases/download/0.0.9/XDM-New-Chrome-extension-0.3.1.zip)
+- [Download the Chrome 0.4.0 developer bundle](https://github.com/aakashpadhiyar/xdm-macos/releases/download/0.0.10/XDM-New-Chrome-extension-0.4.0.zip)
+- [Download the Firefox 0.4.0 XPI (unsigned, temporary add-on)](https://github.com/aakashpadhiyar/xdm-macos/releases/download/0.0.10/XDM-New-Firefox-extension-0.4.0.xpi)
 - [Open the project website](https://aakashpadhiyar.github.io/xdm-macos/)
 
 Never download XDM New packages from unofficial mirrors.
 
 ## Capabilities
 
-- Native macOS interface with light and dark appearance
-- Segmented downloads with configurable connections
+- Native macOS interface with light and dark appearance, sidebar filters and live search
+- Rust download core: segmented downloads with 1–20 connections, adaptive to throttling servers
+- Resilient transfers: retry with back-off, Retry-After support, resume validated by ETag or Last-Modified, free-space check
 - Pause, resume, retry, queue, and history management
-- Browser monitoring for Firefox and Chromium-based browsers
-- Streaming-media detection and format selection
+- Built-in mpv player for finished media: seek, speed, audio and subtitle tracks, resume position
+- Browser monitoring for Chrome, Brave, Edge, Vivaldi, Arc and Firefox, with per-browser Install in the app
+- Browser extension 0.4.0: right-click "Download with XDM New", captured-video popup, connection status
+- Streaming-media detection (HLS and DASH) and YouTube and other sites through the bundled yt-dlp
 - Video and audio merging through FFmpeg where required
 - Download-completion notifications, previews, and Open With support
 - Menu-bar background monitoring and startup-at-login control
