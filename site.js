@@ -12,10 +12,9 @@ const allowed = () => server() === 'one' ? 1 : server() === 'busy' ? Math.min(3,
 
 // The finished picture: rippled water, a white arrow and the tray it lands in.
 function colour(c, r) {
-  const mid = F.cols / 2 - .5, x = Math.abs(c - mid), y = (r + .5) / F.rows, u = F.rows / 13, n = noise(r * 997 + c);
-  const shaft = x <= 1.6 * u && y > .05 && y < .5, head = y >= .46 && y < .76 && x <= (.78 - y) * 21 * u;
-  if (shaft || head) return n > .6 ? '#ffffff' : '#f1fbfd';
-  if ((y > .84 && x <= 7.4 * u) || (y > .66 && Math.abs(x - 7 * u) <= .75 * u)) return n > .5 ? '#14207a' : '#1b2a8c';
+  const x = Math.abs(c - (F.cols / 2 - .5)), n = noise(r * 997 + c), h = r - Math.round(F.rows * .42);
+  if ((r > 0 && h < 0 && x < 2) || (h >= 0 && h < 4 && x < 5.8 - h * 1.5)) return n > .6 ? '#ffffff' : '#f1fbfd';
+  if ((r > F.rows - 3 && x < 7.6) || (r > F.rows - 6 && x > 5.9 && x < 7.6)) return n > .5 ? '#14207a' : '#1b2a8c';
   const wave = Math.sin(c * .33 + Math.sin(r * .8) * 1.4) + Math.sin(r * 1.15 + c * .09) + (n - .5) * 1.1;
   return wave > .95 ? '#4fb3ec' : wave > 0 ? '#2388e2' : wave > -1 ? '#1668cf' : '#1254b4';
 }
