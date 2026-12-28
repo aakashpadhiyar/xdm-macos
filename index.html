@@ -31,15 +31,15 @@
   <section class="wrap open">
     <h1><span>Lose the network halfway.</span> <span>Keep the half you have.</span></h1>
       <p>XDM New is a free download manager for Mac. It fetches a file in pieces over several connections, and picks up the missing ones after a dropped network or a restart.</p>
-      <div><a class="button" href="https://github.com/aakashpadhiyar/xdm-macos/releases/download/0.0.10/XDM-New-macOS-0.0.10.zip">Download for Mac</a>
-      <small>Version 0.0.10, 98 MB. Needs macOS 14 and an Apple silicon Mac.</small></div>
+      <div><a class="button" href="https://github.com/aakashpadhiyar/xdm-macos/releases/download/0.0.11/XDM-New-macOS-0.0.11.zip">Download for Mac</a>
+      <small>Version 0.0.11, 100 MB. Needs macOS 14 and an Apple silicon Mac.</small></div>
   </section>
   <section id="demo" aria-label="Try a download">
     <canvas id="tiles" role="img" aria-label="A file drawn as tiles. Each tile appears when its piece has been downloaded."></canvas>
     <div class="wrap desk">
       <div class="now"><b id="pct">0%</b><span id="say" role="status">Each tile is a piece of the file. The coral ones are arriving now.</span><div class="acts"><button id="cut" type="button">Cut the network</button><button id="changed" type="button" hidden>The file changed meanwhile</button></div></div>
       <div class="controls">
-        <label class="conn"><span>Connections <output id="nOut">8</output></span><input id="n" type="range" min="1" max="20" value="8"></label>
+        <label class="conn"><span>Connections <output id="nOut">8</output></span><input id="n" type="range" min="1" max="32" value="8"></label>
         <fieldset><legend>The server</legend>
           <label><input type="radio" name="server" value="ok" checked><span>Normal</span></label>
           <label><input type="radio" name="server" value="busy"><span>Busy</span></label>
@@ -55,18 +55,18 @@
   <h2>A Mac app, light or dark</h2>
   <p>Drag across the window to change its appearance. The downloads in it are samples.</p>
   <div class="compare" style="--x:50%">
-    <img src="assets/screenshot-light.webp" width="1500" height="962" alt="The XDM New window in light appearance: one file downloading at 78%, one paused and two completed, with a sidebar to show all, active, completed or failed downloads" loading="lazy">
+    <img src="assets/screenshot-light.webp" width="1500" height="962" alt="The XDM New window in light appearance: one file downloading at 26% with its pieces drawn along the bar, one paused and two completed, with a sidebar to filter downloads by state and file type" loading="lazy">
     <img class="dark" src="assets/screenshot-dark.webp" width="1500" height="962" alt="" loading="lazy">
     <input type="range" min="0" max="100" value="50" aria-label="Show more of the light or dark window">
   </div>
 </section>
 
 <section id="features" class="wrap life">
-  <div class="side"><h2>From a link to a finished file</h2><p>Run up to 10 downloads at once. The rest wait in the queue.</p></div>
+  <div class="side"><h2>From a link to a finished file</h2><p>Run up to 30 downloads at once. The rest wait in the queue.</p></div>
   <ol>
-    <li><h3>You click a download</h3><p>Your browser passes it to XDM New. You can also right-click a link and choose “Download with XDM New”, or paste an address into the app.</p></li>
+    <li><h3>You click a download</h3><p>Your browser passes it to XDM New. You can also right-click a link and choose “Download with XDM New”, or paste an address, a magnet link or a whole list of links into the app.</p></li>
     <li><h3>The app checks first</h3><p>It asks the server whether the file can be fetched in pieces, and makes sure your disk has room for it.</p></li>
-    <li><h3>The pieces arrive</h3><p>Up to 20 connections each take small pieces, so one slow connection doesn’t hold up the others. If a server says it’s busy, the app opens fewer connections and waits as long as it’s told to.</p></li>
+    <li><h3>The pieces arrive</h3><p>Up to 32 connections each take small pieces, so one slow connection doesn’t hold up the others. If a server says it’s busy, the app opens fewer connections and waits as long as it’s told to.</p></li>
     <li><h3>Something goes wrong</h3><p>Failed pieces are tried again, with a longer wait each time. After a restart, the app checks that the file on the server hasn’t changed before it uses the pieces you already have.</p></li>
     <li><h3>You have your file</h3><p>The hidden <code>.XDM</code> folder that held the pieces is cleaned up and you get a notification. Open the file, show it in Finder, or play it in the app.</p></li>
   </ol>
@@ -85,19 +85,18 @@
   <div>
     <h2>Your browser hands the download over</h2>
     <p>In the app, open Browser Monitoring and press Install next to your browser. The extension talks to XDM New on your Mac and sends nothing to a server.</p>
-    <p>Its popup lists the videos it found on the page, each with a Download button. The toolbar badge counts them, and turns red when the app isn’t running.</p>
-    <img src="assets/screenshot-popup.webp" width="760" height="380" alt="The extension’s popup: connected, monitoring on, with one captured video and its Download button" loading="lazy">
+    <p>Its popup lists the videos you’ve played, each with its picture, a menu of formats and a Download button. Copy-protected videos are listed too, but they can’t be saved. The toolbar badge counts the videos, and turns red when the app isn’t running.</p>
+    <img src="assets/screenshot-popup.webp" class="popup" width="760" height="916" alt="The extension’s popup: connected, with two sample videos that have a format menu and a Download button, and one copy-protected video whose button is switched off" loading="lazy">
   </div>
   <div id="extensions" class="ext">
-    <h3>Chrome Web Store</h3>
-    <p>If you installed Browser Monitor from the Chrome Web Store, <a href="https://github.com/aakashpadhiyar/xdm-macos/releases/download/0.0.10/XDM-New-macOS-0.0.10-Chrome-Web-Store.zip">download the matching Mac app</a> for macOS 14 or later on Apple silicon. Move it to Applications and open it once to register the browser connection for Chrome. See the <a href="https://github.com/aakashpadhiyar/xdm-macos/releases/tag/0.0.10">release assets for checksums and source</a>.</p>
-    <h3>Bundled extension for Chrome, Brave, Edge, Vivaldi and Arc</h3>
-    <p>Use the app’s Install button, then restart the browser. It should ask you once to turn the extension on. This is new in 0.0.10 and hasn’t been confirmed in every browser. If yours doesn’t ask, load this bundle in developer mode.</p>
-    <p><a href="https://github.com/aakashpadhiyar/xdm-macos/releases/download/0.0.10/XDM-New-Chrome-extension-0.4.0.zip">Download the Chrome bundle, 0.4.0</a></p>
     <h3>Firefox</h3>
-    <p>Mozilla’s add-on site has a signed version that stays installed, though it may be older than 0.4.0. The 0.4.0 file isn’t signed, so Firefox removes it when you quit.</p>
+    <p>Mozilla’s add-on site has the signed extension, which stays installed. It needs Firefox 142 or newer.</p>
     <p><a href="https://addons.mozilla.org/en-US/firefox/addon/xdm-new-browser-monitor/">Get it from Firefox Add-ons</a></p>
-    <p><a href="https://github.com/aakashpadhiyar/xdm-macos/releases/download/0.0.10/XDM-New-Firefox-extension-0.4.0.xpi">Download the unsigned 0.4.0 file</a></p>
+    <h3>Chrome, Brave, Edge, Vivaldi and Arc</h3>
+    <p>Use the app’s Install button, then restart the browser. It should ask you once to turn the extension on. This hasn’t been confirmed in every browser. If yours doesn’t ask, unzip this bundle and load it in developer mode. It needs Chrome 123 or newer.</p>
+    <p><a href="https://github.com/aakashpadhiyar/xdm-macos/releases/download/0.0.11/XDM-New-Chrome-extension-0.5.2.zip">Download the Chrome bundle, 0.5.2</a></p>
+    <h3>If you have it from the Chrome Web Store</h3>
+    <p>Use version 0.0.11 of the app or newer. Move it to Applications and open it once, so Chrome can find it.</p>
     <h3>The original XDM extension</h3>
     <p>It can connect too, but quit the original XDM app first. Both apps use the same connection to the browser.</p>
   </div>
@@ -115,13 +114,13 @@
 <section id="install" class="wrap install">
   <h2>Install it</h2>
   <ol id="how">
-    <li><h3>Download the app</h3><p>Get <a href="https://github.com/aakashpadhiyar/xdm-macos/releases/download/0.0.10/XDM-New-macOS-0.0.10.zip">XDM-New-macOS-0.0.10.zip</a> from this project only.</p></li>
+    <li><h3>Download the app</h3><p>Get <a href="https://github.com/aakashpadhiyar/xdm-macos/releases/download/0.0.11/XDM-New-macOS-0.0.11.zip">XDM-New-macOS-0.0.11.zip</a> from this project only.</p></li>
     <li id="verify"><h3>Check that it’s the real file</h3>
       <p>Choose the ZIP you downloaded. This page works out its fingerprint on your Mac and compares it with the published one. The file isn’t uploaded.</p>
       <label class="pick button"><input id="zip" type="file" accept=".zip"><span>Choose the ZIP</span></label>
       <p id="verdict" role="status"></p>
       <div id="hash" class="hash" role="img" aria-label="The published SHA-256 fingerprint"></div>
-      <details><summary>Check it in Terminal instead</summary><p>Run this, then compare the result with the fingerprint above.</p><div class="cmd"><code>shasum -a 256 XDM-New-macOS-0.0.10.zip</code><button type="button" data-copy="shasum -a 256 XDM-New-macOS-0.0.10.zip">Copy command</button></div><p><button type="button" class="plain" data-copy="16b2a5f1f8141c07972cfbcf35b226837417dbc6bc59159a75d96a69925423d3">Copy the published fingerprint</button></p></details>
+      <details><summary>Check it in Terminal instead</summary><p>Run this, then compare the result with the fingerprint above.</p><div class="cmd"><code>shasum -a 256 XDM-New-macOS-0.0.11.zip</code><button type="button" data-copy="shasum -a 256 XDM-New-macOS-0.0.11.zip">Copy command</button></div><p><button type="button" class="plain" data-copy="53d95d4c31cfe16085d4a3b19b813ac727d30f06d359682f28f4228b20a1733f">Copy the published fingerprint</button></p></details>
     </li>
     <li><h3>Move it to Applications</h3><p>Unzip the file and drag XDM New to your Applications folder.</p></li>
     <li><h3>Open it the first time</h3><p>Right-click the app and choose Open. If macOS still blocks it, go to System Settings, then Privacy &amp; Security, and choose Open Anyway. Only do this for a file that passed the check above.</p></li>
@@ -130,25 +129,26 @@
 </section>
 
 <section id="whats-new" class="wrap news">
-  <h2>New in 0.0.10</h2>
+  <h2>New in 0.0.11</h2>
   <ul>
-    <li>A new main window, with filters, search and buttons on each download</li>
-    <li>A player for video and audio inside the app</li>
-    <li>Better recovery from busy servers and lost connections</li>
-    <li>Extension 0.4.0, with a right-click menu and a clearer popup</li>
-    <li>An Install button for each browser</li>
+    <li>A new design for the app and the extension, with a new logo</li>
+    <li>A progress bar that shows which pieces of the file have arrived</li>
+    <li>Torrents and magnet links, with a list to choose the files you want</li>
+    <li>Many links at once, a speed limit, download times and proxy settings</li>
+    <li>One card for each video, with its picture and every format it comes in</li>
+    <li>Lower processor use, and a fix for the player closing when the sound output changed</li>
   </ul>
-  <p><a href="https://github.com/aakashpadhiyar/xdm-macos/releases/tag/0.0.10">Read the full release notes</a></p>
+  <p><a href="https://github.com/aakashpadhiyar/xdm-macos/releases/tag/0.0.11">Read the full release notes</a></p>
 </section>
 
 <section id="faq" class="wrap faq">
   <h2>Questions</h2>
   <div>
     <details><summary>Where do my files go?</summary><p>To the download folder you choose in Settings. Unfinished pieces stay in a hidden <code>.XDM</code> folder inside it until the download is done.</p></details>
-    <details><summary>Does it send my data anywhere?</summary><p>Files come straight from their servers to your Mac. The browser extension talks only to the app on your Mac. The app contacts GitHub to check for a new version.</p></details>
+    <details><summary>Does it send my data anywhere?</summary><p>Files come straight from their servers to your Mac. A torrent comes from other people’s computers, and they can see your IP address. The browser extension talks only to the app on your Mac. The app contacts GitHub to check for a new version.</p></details>
     <details><summary>YouTube or another site fails. What now?</summary><p>Update to the latest release first, because these sites change often. If it still fails, <a href="https://github.com/aakashpadhiyar/xdm-macos/issues">report it on GitHub</a> with your app version and the kind of page. Leave out passwords and private links.</p></details>
     <details><summary>Can it keep running in the background?</summary><p>Yes. A menu bar item keeps browser monitoring on when the window is closed, and the app can start when you log in.</p></details>
-    <details><summary>Does it work with copy-protected video?</summary><p>There’s no promise that it will. XDM New isn’t made for DRM-protected media, or for services whose terms don’t allow downloading.</p></details>
+    <details><summary>Does it work with copy-protected video?</summary><p>No. The extension lists a copy-protected video with a switched-off button, because a saved copy wouldn’t play. XDM New doesn’t remove protection.</p></details>
     <details id="under-the-hood"><summary>How is it built?</summary><p>Two programs share the work. The window, menu bar item and player are native Mac code in Swift. The downloads, queue and history run in a separate Rust program, <code>xdm-core</code>. They talk over a private connection on your Mac, and the Rust program stops when you quit the app.</p></details>
     <details><summary>Is it free?</summary><p>Yes. It’s based on Xtreme Download Manager, which is under the GPL-2.0 licence.</p></details>
   </div>

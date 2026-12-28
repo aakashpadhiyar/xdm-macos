@@ -1,5 +1,18 @@
 # Release history
 
+## 0.0.11 — 2026-12-28
+
+- New design for the whole app: windows, dialogs, messages, icons and logo, in light and dark. The progress bar shows which pieces of the file have arrived.
+- Torrents and magnet links, with a list to choose the files.
+- Several links at once, including numbered lists such as `photo[001-120].jpg`.
+- Speed limit, download times and days, proxy, folders by file type, checksum check, and an action after the last download.
+- Videos appear as one card each, with picture, length and every format.
+- Encrypted HLS streams whose key the site hands out openly (AES-128) can be saved. Copy-protected (DRM) videos are listed but cannot be downloaded.
+- Lower processor use while downloading and when idle.
+- Fixed: the player could close the app when the sound output changed, for example when headphones were connected.
+- Browser extension 0.5.2, with a new popup and more video players supported. The app also accepts the Chrome Web Store version of the extension.
+- Known: the build is Apple silicon only, ad-hoc signed and not notarized; the one-click Chromium install has not been confirmed in every browser.
+
 ## 0.0.10 — 2026-12-09
 
 - Download engine and browser services now run in a Rust core; the interface remains native Swift and AppKit.

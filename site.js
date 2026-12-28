@@ -107,7 +107,7 @@ tell(); draw(); run();
 $('.compare input').oninput = e => $('.compare').style.setProperty('--x', e.target.value + '%');
 
 /* ---- Check the ZIP: everything happens in this page ---- */
-const GOOD = '16b2a5f1f8141c07972cfbcf35b226837417dbc6bc59159a75d96a69925423d3', SIZE = 98191543;
+const GOOD = '53d95d4c31cfe16085d4a3b19b813ac727d30f06d359682f28f4228b20a1733f', SIZE = 99667437;
 const tiles = hex => { $('#hash').innerHTML = [...GOOD].map((c, i) => hex ? `<i class="${hex[i] === c ? 'yes' : 'no'}">${hex[i]}</i>` : `<i>${c}</i>`).join(''); };
 tiles();
 const verdict = t => { $('#verdict').textContent = t; };
@@ -119,7 +119,7 @@ $('#zip').onchange = async e => {
   try {
     const hex = [...new Uint8Array(await crypto.subtle.digest('SHA-256', await f.arrayBuffer()))].map(b => b.toString(16).padStart(2, '0')).join('');
     tiles(hex); $('#hash').setAttribute('aria-label', 'The SHA-256 fingerprint of your file: ' + hex);
-    verdict(hex === GOOD ? 'It matches. This is the published XDM New 0.0.10.' : `It doesn’t match. ${f.name} isn’t the published 0.0.10 ZIP, so don’t open it. Download it again from GitHub.`);
+    verdict(hex === GOOD ? 'It matches. This is the published XDM New 0.0.11.' : `It doesn’t match. ${f.name} isn’t the published 0.0.11 ZIP, so don’t open it. Download it again from GitHub.`);
   } catch { verdict('This browser couldn’t read the file. Use the Terminal command below instead.'); }
 };
 document.addEventListener('click', async e => {
